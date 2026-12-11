@@ -1,0 +1,20 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build (starter exercises)
+        run: dotnet build
+      - name: Run all demos
+        run: dotnet run --project src/FileHandling.Demos --no-build -- all
+      - name: Test the reference solutions
+        run: dotnet test -p:DefineConstants=SOLUTIONS
